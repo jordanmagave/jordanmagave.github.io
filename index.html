@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jordan Magave, portfolio</title>
+<meta name="description" content="Public repositories by Jordan Magave: marketing data pipelines, CRM integrations, outbound automation and crawlers in Python, with tests and CI.">
+<meta property="og:title" content="Jordan Magave, portfolio">
+<meta property="og:url" content="https://jordanmagave.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  var stored = null;
+  try { stored = localStorage.getItem("analytics-consent"); } catch (e) {}
+  gtag("consent", "default", {
+    analytics_storage: stored === "granted" ? "granted" : "denied",
+    ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied"
+  });
+  gtag("js", new Date());
+  gtag("config", "G-S42ZYZN56B");
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S42ZYZN56B"></script>
+<script defer src="analytics.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <header class="intro">
+    <div class="who">
+      <img class="photo" src="photo.jpg" alt="Jordan Magave" width="112" height="112">
+      <div>
+        <h1>Jordan Magave</h1>
+        <p class="role">Marketing Operations Manager and GTM engineer</p>
+      </div>
+    </div>
+    <p>I connect marketing spend to revenue: server-side tracking, data pipelines into BigQuery, CRM integrations and outbound automation, built in Python with tests and CI. Based in Brazil, working remotely.</p>
+    <p class="links">
+      <a href="https://github.com/jordanmagave" data-track="profile_click" data-target="github" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/jordanmagave" data-track="profile_click" data-target="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="resume.pdf" data-track="resume_download" target="_blank" rel="noopener">Résumé (PDF)</a>
+      <a href="mailto:jordan.magave@gmail.com" data-track="email_click">jordan.magave@gmail.com</a>
+    </p>
+  </header>
+
+  <section aria-labelledby="repos">
+    <p id="repos" class="note">Public extracts of systems built for real operations, with synthetic data and fakes for every external service. Each README covers the design decisions and what was left out.</p>
+    <ul class="projects">
+      <li class="project">
+        <div class="head">
+          <h2><a href="https://github.com/jordanmagave/marketing-data-pipeline" data-track="repo_click" data-target="marketing-data-pipeline" target="_blank" rel="noopener">marketing-data-pipeline</a></h2>
+          <a class="ci" href="https://github.com/jordanmagave/marketing-data-pipeline/actions" target="_blank" rel="noopener"><img src="https://github.com/jordanmagave/marketing-data-pipeline/actions/workflows/ci.yml/badge.svg" alt="CI status for marketing-data-pipeline" height="20" loading="lazy"></a>
+        </div>
+        <p class="what">Meta Ads and Google Ads into BigQuery, loaded daily.</p>
+        <ul class="points"><li>Tables declared once in code; DDL, MERGE and the data dictionary are generated from them</li><li>Idempotent MERGE on the natural key, so platforms revising past days never duplicates rows</li><li>ROAS is null, not zero, when revenue coverage is below 80%</li></ul>
+        <p class="meta">Python, BigQuery, Cloud Run. 79 tests, mypy strict, ruff.</p>
+      </li>
+      <li class="project">
+        <div class="head">
+          <h2><a href="https://github.com/jordanmagave/outbound-cadence-engine" data-track="repo_click" data-target="outbound-cadence-engine" target="_blank" rel="noopener">outbound-cadence-engine</a></h2>
+          <a class="ci" href="https://github.com/jordanmagave/outbound-cadence-engine/actions" target="_blank" rel="noopener"><img src="https://github.com/jordanmagave/outbound-cadence-engine/actions/workflows/ci.yml/badge.svg" alt="CI status for outbound-cadence-engine" height="20" loading="lazy"></a>
+        </div>
+        <p class="what">Five-touch email and LinkedIn cadence from D+0 to D+13 on top of a CRM.</p>
+        <ul class="points"><li>Schedule, stage transitions and copy gates are pure functions, tested without I/O</li><li>Drafts are idempotent; a send state in the CRM note prevents double sends</li><li>Dry-run by default, plus a circuit breaker on mass close-lost</li></ul>
+        <p class="meta">Python standard library, Attio API, GitHub Actions. 135 tests, mypy strict, ruff.</p>
+      </li>
+      <li class="project">
+        <div class="head">
+          <h2><a href="https://github.com/jordanmagave/support-triage-agent" data-track="repo_click" data-target="support-triage-agent" target="_blank" rel="noopener">support-triage-agent</a></h2>
+          <a class="ci" href="https://github.com/jordanmagave/support-triage-agent/actions" target="_blank" rel="noopener"><img src="https://github.com/jordanmagave/support-triage-agent/actions/workflows/ci.yml/badge.svg" alt="CI status for support-triage-agent" height="20" loading="lazy"></a>
+        </div>
+        <p class="what">Classifies incoming requests, plans the answer from internal documents and opens a CRM ticket.</p>
+        <ul class="points"><li>LangGraph graph with a governance catalog that forces some request types to a human</li><li>RAG action plans with sources attached</li><li>Every CRM write leaves an audit trail</li></ul>
+        <p class="meta">Python, LangGraph, FastAPI, RAG. 115 tests, mypy strict, ruff.</p>
+      </li>
+      <li class="project">
+        <div class="head">
+          <h2><a href="https://github.com/jordanmagave/polite-crawler" data-track="repo_click" data-target="polite-crawler" target="_blank" rel="noopener">polite-crawler</a></h2>
+          <a class="ci" href="https://github.com/jordanmagave/polite-crawler/actions" target="_blank" rel="noopener"><img src="https://github.com/jordanmagave/polite-crawler/actions/workflows/ci.yml/badge.svg" alt="CI status for polite-crawler" height="20" loading="lazy"></a>
+        </div>
+        <p class="what">Two-pass crawler that audits how a site measures leads, from the outside.</p>
+        <ul class="points"><li>robots.txt parsed per RFC 9309, honest User-Agent with a contact address</li><li>Per-site time budget: 60 s total, 35 s cap on the home page</li><li>Tags run in a real browser, but analytics and ad beacons are blocked before leaving</li></ul>
+        <p class="meta">Python, httpx, Playwright. 72 tests, mypy strict, ruff.</p>
+      </li>
+      <li class="project">
+        <div class="head">
+          <h2><a href="https://github.com/jordanmagave/enrollment-renewal-api" data-track="repo_click" data-target="enrollment-renewal-api" target="_blank" rel="noopener">enrollment-renewal-api</a></h2>
+          <a class="ci" href="https://github.com/jordanmagave/enrollment-renewal-api/actions" target="_blank" rel="noopener"><img src="https://github.com/jordanmagave/enrollment-renewal-api/actions/workflows/ci.yml/badge.svg" alt="CI status for enrollment-renewal-api" height="20" loading="lazy"></a>
+        </div>
+        <p class="what">Public extract of a payment API in production: parents sign in with a one-time code over WhatsApp and download payment slips.</p>
+        <ul class="points"><li>Hexagonal architecture with a fake for every port</li><li>PII kept out of logs, enforced by tests</li><li>One-time-code sign-in with a per-user attempt limit</li></ul>
+        <p class="meta">Python, FastAPI, Twilio, Cloud Run. 99 tests, mypy strict, ruff.</p>
+      </li>
+      <li class="project">
+        <div class="head">
+          <h2><a href="https://github.com/jordanmagave/referral-crm-sync" data-track="repo_click" data-target="referral-crm-sync" target="_blank" rel="noopener">referral-crm-sync</a></h2>
+          <a class="ci" href="https://github.com/jordanmagave/referral-crm-sync/actions" target="_blank" rel="noopener"><img src="https://github.com/jordanmagave/referral-crm-sync/actions/workflows/ci.yml/badge.svg" alt="CI status for referral-crm-sync" height="20" loading="lazy"></a>
+        </div>
+        <p class="what">Two-way sync between a referral platform and Bitrix24.</p>
+        <ul class="points"><li>Webhook handlers are idempotent: a repeated delivery changes nothing</li><li>A won deal marks the referral converted and releases both discounts</li><li>Both platforms sit behind ports, with fakes for tests</li></ul>
+        <p class="meta">Python, FastAPI, Bitrix24 API. 123 tests, mypy strict, ruff.</p>
+      </li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <p>Common to all repositories: Python 3.13+, uv, mypy --strict, ruff, pytest, GitHub Actions. <a href="https://github.com/jordanmagave/jordanmagave.github.io" target="_blank" rel="noopener">Source of this page</a>. <button type="button" class="linkish" data-consent-open>Analytics settings</button></p>
+  </footer>
+</main>
+<div class="consent" role="region" aria-label="Analytics consent" hidden>
+  <p>This site uses Google Analytics to count visits and clicks. No ads, no data sold.</p>
+  <div class="consent-actions">
+    <button type="button" data-consent="granted">Allow analytics</button>
+    <button type="button" data-consent="denied" class="secondary">Decline</button>
+  </div>
+</div>
+</body>
+</html>
